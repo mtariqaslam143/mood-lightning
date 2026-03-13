@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fast food</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex justify-content-center align-items-center vh-100">
+   <div class="card" style="width: 18rem;">
+  
+  <div class="card-body mt-20">
+    <h5 class="card-title text-center">FAST FOOD checkout</h5>
+    <div class="mb-3">
+        <label class="form-label">
+            How many zinger burgers? (RS.500 each)
+        </label>
+        <input class="form-control" id="burger" type="number">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">how many fries? (RS.200 each)
+            </label>
+        <input type="number" class="form-control" id="fries">
+    </div>
+
+<div class="d-grid mb-3">
+    <button class="btn btn-dark" onclick="totalresult()">total checkout</button>
+</div>
+
+<div class="fw-bold text-center" id="result">
+
+</div>
+<script>
+
+    function totalresult () {
+     let  burgerQty = Number(document.getElementById ("burger") .value);
+     let friesQty = Number(document.getElementById ("fries") .value);
+
+     let result = document.getElementById("result")
+     if (
+        isNaN(burgerQty) ||
+        isNaN(friesQty) ||
+        burgerQty < 0 ||
+        friesQty < 0
+    ){
+        result.innerHTML = "❌ please enter valid quantities." ;
+        result.className = "text-danger fw-bold text-center";
+        return;
+    }
+    let total = (burgerQty * 500) + (friesQty * 200);
+    result.innerHTML = "your total bill is rs." +total;
+    result.className = "text-success text-center fw-bold";
+    }
+</script>
+  
+    
+</body>
+</html>
